@@ -1,0 +1,25 @@
+# Salary is calculated based on the the rules
+# salary < 30000 -> 5%
+# salary between 30000 to 70000 -> 15%
+# salary > 70000 -> 25%
+
+
+
+
+salary = int(input('Enter the salary : '))
+
+if salary < 30000:
+    tax = (salary * 5)/100
+    print(tax)
+    total_tax = salary + tax
+    print(total_tax)
+elif salary >= 30000 or salary < 70000:
+    tax = (salary * 15)/100
+    print(tax)
+    total_tax = salary + tax
+    print(total_tax)
+elif salary > 70000:
+    tax = (salary * 25)/100
+    print(tax)
+    total_tax = salary + tax
+    print(total_tax)
