@@ -1,0 +1,11 @@
+Write a function to return the sum of digits of a number
+
+def sum(n):
+    count = 0
+    for i in range(n + 1 ):
+        count = i + count
+    return count
+
+
+
+ans = print(sum(4))
