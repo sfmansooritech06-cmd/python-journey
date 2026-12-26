@@ -1,0 +1,43 @@
+
+Product store
+
+1. Design & create an online store for Products (name, price).
+2. Track total products being created.
+3. Create a static method to calculate discount on each product based on a % parameter.
+
+
+Solution __
+
+
+class Product:
+    count = 0
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+        Product.count += 1
+#Method Instance
+    def get_info(self):
+        print(f"The Product name is {self.name} and the price Rs. {self.price}")
+        # Class Method
+    @classmethod
+    def get_count(cls):
+        print(f'Total product is stored : {cls.count}')
+
+    @staticmethod
+    def discount(price,discount):
+        calc_discount = (price * discount)/100
+        final_price = price - calc_discount
+        print(f"The final price of the product is :", final_price)
+# Assigning the value to the attributes
+
+pro1 = Product("Phone",10_000)
+pro2 = Product("Laptop",45_000)
+pro3 = Product("Pencil",5)
+# object se value access
+pro1.get_info()
+# class value is accessed
+Product.get_count()
+
+# accessing the static method 
+
+pro3.discount(45000,25)
