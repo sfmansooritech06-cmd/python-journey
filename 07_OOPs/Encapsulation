@@ -1,0 +1,57 @@
+Q3. Create a class with private attributes _name,_roll_no, and _marks. Provide getter and setter methods with validation (e.g., marks cannot be
+negative, roll number has to be between 1 &100&name cannot be empty).
+
+
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self._name = None
+        self._roll_no = None
+        self._marks = None
+        
+        self.set_name(name)
+        self.set_roll_no(roll_no)
+        self.set_marks(marks)
+
+    # --- Getter Methods ---
+    def get_name(self):
+        return self._name
+
+    def get_roll_no(self):
+        return self._roll_no
+
+    def get_marks(self):
+        return self._marks
+
+    # --- Setter Methods (Validation ke saath) ---
+    def set_name(self, name):
+        if name.strip() == "":
+            print("Name cannot be empty! Plz write the name")
+        else:
+            self._name = name
+
+    def set_roll_no(self, roll_no):
+        if 1 <= roll_no <= 100:
+            self._roll_no = roll_no
+        else:
+            print("Error: The roll number must be between 1 to 100")
+
+    def set_marks(self, marks):
+        if marks < 0:
+            print("Error: Marks cannot be negative!")
+        else:
+            self._marks = marks
+
+
+obj = Student("Sadaf", 87, 98)
+print(obj.get_name(), obj.get_roll_no(), obj.get_marks())
+
+
+
+
+
+
+
+
+
+
+
