@@ -1,0 +1,32 @@
+Create a bankacccount class with attribute account number owner name  and balance.Add the method deposite withdraw and check balance
+
+class Bank_Account:
+    def __init__(self,account_number,owner_name,balance):
+        self.account_number = account_number
+        self.owner_name = owner_name
+        self.balance = balance
+
+    def deposite(self):
+        amount = int(input("Enter the amount you want to deposite :"))
+        self.balance = self.balance + amount
+        print(self.balance)
+
+    def withdraw(self):
+        
+        amount = int(input("Enter the amount you want to withdraw :"))
+        if amount > self.balance:
+            print("Insufficient Balance")
+            return
+        self.balance = self.balance - amount
+        print(self.balance)
+
+
+    def check_balance(self):
+        print(f"The balance of your account is {self.balance}")
+
+b = Bank_Account(87675645354,"ABC",200000)
+
+b.withdraw()
+b.deposite()
+b.check_balance()
+
