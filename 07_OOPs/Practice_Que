@@ -36,6 +36,51 @@ pro3 = Product("Pencil",5)
 # object se value access
 pro1.get_info()
 # class value is accessed
+
+Que2 - Create a class with the following attributes:
+• title
+• author
+• list of reviews
+And add methods to:
+• add a new review
+• count reviews
+• display all reviews
+
+
+class Book:
+    def __init__(self,title,author,list_of_review):
+        self.title = title
+        self.author = author
+        self.list_of_review = list_of_review
+
+    def add_new_review(self):
+        
+        review = input("Enter the review :")
+        self.list_of_review.append(review)
+
+        
+    def count_review(self):
+        
+        print("The total review count is:",len(self.list_of_review))
+        
+
+    def display_all_review(self):
+        
+        if len(self.list_of_review) == 0:
+            print("There is no review in the list")
+        else:
+            print("The total review is :")
+            for item in self.list_of_review:
+                print(item,end = " ")
+
+obj = Book("Siddhartha","Herman Hersse",[1,4,3])
+obj.add_new_review()
+obj.count_review()
+obj.display_all_review()
+        
+
+            
+                
 Product.get_count()
 
 # accessing the static method 
