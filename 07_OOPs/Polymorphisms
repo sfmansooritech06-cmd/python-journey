@@ -1,0 +1,48 @@
+Concept: Function Overriding
+
+Create a class Shape with a method area().Create subclasses Circle ,Square , and that override the area() method.
+
+
+class Shape:
+    def area(self):
+        print("Calculating the area of Shapes!")    
+        
+class Circle(Shape):
+    def area(self):
+        pi = 3.14
+        radius = int(input('Enter a value of radius : '))
+        print("The area of circle is :", pi * radius * radius)      
+
+class Rectangle(Shape):
+    def area(self):
+        length = int(input('Enter a length : '))
+        width = int(input('Enter a width :'))
+        print("The area of rectangle is :", length * width)
+
+class Square(Shape):
+   
+    def area(self):
+        side = int(input('Enter a side : '))
+        print("The area of square is :", side * side)
+
+
+# Creating the object to call the function 
+shape = Rectangle()
+shape.area()
+
+How Method Overriding is Proven in This Code:
+
+1. **Same Method Name:**
+Both the parent class (`Shape`) and child classes (`Circle`, `Rectangle`, `Square`) have a method with the exact same name: `area()`.
+
+2. **Parent Method is Replaced:**
+When `circle.area()` is called, Python skips the parent's `Shape.area()` output (`"Calculating the area of Shapes!"`) and executes the child class's own `area()` formula instead.
+
+3. **Runtime Proof:
+** Calling `Shape().area()` runs the general parent method, whereas calling `Circle().area()`, `Rectangle().area()`, or `Square().area()` runs their specific overridden implementations.
+
+
+
+
+
+        
