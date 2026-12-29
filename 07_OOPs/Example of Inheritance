@@ -1,0 +1,38 @@
+Q5. Create a base class Vehicle with attributes like brand and model.
+Create two subclasses Car and Bike that add extra attributes - seats (in Car)&
+engine_cc (in Bike).
+
+
+class Vehicle:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def display(self):
+        print(f"The brand of vehicle is {self.brand} and model is {self.model}")
+
+class Bike(Vehicle):
+    def __init__(self, brand, model, engine_cc):  # brand aur model yahan add karein
+        super().__init__(brand, model)
+        self.engine_cc = engine_cc
+
+    def display(self):
+        super().display()  # Parent ka display() call karein taaki brand/model bhi dikhe
+        print(f"The engine of bike is: {self.engine_cc}cc")
+
+class Car(Vehicle):
+    def __init__(self, brand, model, seat):  # brand aur model yahan add 
+        super().__init__(brand, model)
+        self.seat = seat
+
+    def display(self):
+        super().display()  # Parent ka display() call 
+        print(f"The seats in car: {self.seat}")
+
+My_car = Car("Toyota", "Camry", 5)
+My_Bike = Bike("Royal Enfield", "Classic 350", 350)
+
+# Method ko call 
+My_Bike.display()
+print("---")
+My_car.display()
