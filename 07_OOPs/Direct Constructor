@@ -1,0 +1,46 @@
+Q7. Create a class that allows the constructor to work with:
+• name only
+• name + age
+• name + age + address
+As direct constructor overloading (multiple constructors) are not allowed but
+we have to use default parameters to simulate constructor overloading.
+
+
+
+class Person:
+    def __init__(self,name,age = None,address = None):
+        self.name = name
+        self.age = age
+        self.address = address
+
+    def __str__(self):
+        parts = [f"Name: {self.name}"]
+        if self.age is not None:
+            parts.append(f"Age: {self.age}")
+        if self.address is not None:
+            parts.append(f"Address: {self.address}")
+        return ", ".join(parts)
+
+
+p1 = Person("Aarav")
+p2 = Person("Diya", 22)
+p3 = Person("Rohan", 28, "Bhopal")
+
+print(p1)
+print(p2)
+print(p3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
