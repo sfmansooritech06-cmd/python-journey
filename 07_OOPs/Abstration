@@ -1,0 +1,52 @@
+Q6. Create an abstract class with an abstract method calculate_salary(). Create subclasses Intern,Fulltime , ContractEmploy and that
+implement the method differently.
+
+
+from abc import ABC, abstractmethod
+
+# Abstract Base Class
+class Employee(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def calculate_salary(self):
+        pass
+
+# Subclass 1: Fixed monthly salary
+class FullTimeEmployee(Employee):
+    def __init__(self, name, monthly_salary):
+        super().__init__(name)
+        self.monthly_salary = monthly_salary
+
+    def calculate_salary(self):
+        return self.monthly_salary
+
+# Subclass 2: Hourly wage * hours worked
+class PartTimeEmployee(Employee):
+    def __init__(self, name, hourly_rate, hours_worked):
+        super().__init__(name)
+        self.hourly_rate = hourly_rate
+        self.hours_worked = hours_worked
+
+    def calculate_salary(self):
+        return self.hourly_rate * self.hours_worked
+
+# Subclass 3: Fixed stipend
+class Intern(Employee):
+    def __init__(self, name, stipend):
+        super().__init__(name)
+        self.stipend = stipend
+
+    def calculate_salary(self):
+        return self.stipend
+
+# --- Example Usage ---
+emp1 = FullTimeEmployee("Aman", 50000)
+emp2 = PartTimeEmployee("Riya", 500, 40)
+emp3 = Intern("Kabir", 15000)
+
+employees = [emp1, emp2, emp3]
+
+for emp in employees:
+    print(f"{emp.name}'s Salary: ₹{emp.calculate_salary()}")
