@@ -1,0 +1,73 @@
+**************************************Concept: Multiple Inheritance**************************************
+
+Q9. Create the following classes: Herbivore , Carnivore ,Omnivore with some
+attributes & methods. Then create a class Bear that inherits from all the above
+classes to showcase how multiple inheritance works.
+
+*********************************************************************************************************
+
+class Herbivore:
+    def __init__(self, plant_food="berries and roots"):
+        self.plant_food = plant_food
+
+    def eat_plants(self):
+        print(f"Eats plants like {self.plant_food}.")
+
+
+class Carnivore:
+    def __init__(self, meat_food="fish and small animals"):
+        self.meat_food = meat_food
+
+    def eat_meat(self):
+        print(f"Hunts and eats {self.meat_food}.")
+
+
+# Multiple Inheritance: Bear inherits from both Herbivore and Carnivore
+class Bear(Herbivore, Carnivore):
+    def __init__(self, name, plant_food="berries", meat_food="salmon"):
+        self.name = name
+        # Calling both parent constructors explicitly
+        Herbivore.__init__(self, plant_food)
+        Carnivore.__init__(self, meat_food)
+
+    def show_diet(self):
+        print(f"{self.name} is an omnivore:")
+        self.eat_plants()
+        self.eat_meat()
+
+
+# Testing the Bear class
+b1 = Bear("Baloo")
+b1.show_diet()
+
+******************************************************************************************
+
+## Multiple Inheritance in Python (`Herbivore`, `Carnivore`, `Bear`)
+
+A Python OOP program demonstrating **multiple inheritance**, where a child class (`Bear`) inherits attributes and methods from two parent classes (`Herbivore` and `Carnivore`).
+
+### Concepts Covered
+- **Multiple Inheritance:** `class Bear(Herbivore, Carnivore)` combines features of both parent classes.
+- **Explicit Parent Initialization:** Calling `Herbivore.__init__()` and `Carnivore.__init__()` inside `Bear.__init__()` to properly initialize attributes from both base classes.
+
+### Example Output
+```text
+Baloo is an omnivore:
+Eats plants like berries.
+Hunts and eats salmon.
+```
+
+### How to Run
+```bash
+python multiple_inheritance_bear.py
+```
+
+
+
+
+
+
+
+
+
+
