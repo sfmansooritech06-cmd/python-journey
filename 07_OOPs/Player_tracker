@@ -1,0 +1,67 @@
+*******************Concept: Instance & Class Attributes*********************
+
+Q8. Create a class with:
+• a class variable player_count
+• instance variables name and level
+Track how many players were created.
+
+******************************************************************************************************
+
+class Player:
+    # Class variable: shared across all instances
+    player_count = 0
+
+    def __init__(self, name, level):
+        # Instance variables: unique to each player
+        self.name = name
+        self.level = level
+        
+        # Increment the class variable whenever a new player is created
+        Player.player_count += 1
+
+    def display_info(self):
+        print(f"Player: {self.name} | Level: {self.level}")
+
+
+# Creating player objects
+p1 = Player("Arjun", 5)
+p2 = Player("Riya", 12)
+p3 = Player("Kabir", 8)
+
+p1.display_info()
+p2.display_info()
+
+# Accessing the class variable via the class name
+print("Total players created:", Player.player_count)  # Output: 3
+
+******************************************************************************************************
+
+## Player Tracker (Instance & Class Attributes)
+
+A Python OOP program that demonstrates the difference between **class variables** and **instance variables** by tracking how many `Player` objects have been created.
+
+### Concepts Covered
+- **Class Variable (`player_count`):** Shared across all instances of the `Player` class to keep a running count of created objects.
+- **Instance Variables (`name`, `level`):** Unique attributes stored per player instance inside `__init__`.
+
+### Example Output
+```text
+Player: Arjun | Level: 5
+Player: Riya | Level: 12
+Total players created: 3
+```
+
+### How to Run
+```bash
+python player_tracker.py
+```
+
+
+
+
+
+
+
+
+
+
