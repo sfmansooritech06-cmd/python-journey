@@ -1,0 +1,148 @@
+
+Q10. Mini Project – OOP Chat System
+Letʼs create a Chat System using OOPs concepts. We have to create classes:
+• USER
+• MESSAGE
+• CHATROOM
+And we have to implement functions:
+• sending messages
+• viewing chat history
+• user joining and leaving the chatroom
+
+
+****************************************************************************************************
+
+class Message:
+    def __init__(self, sender, content):
+        self.sender = sender
+        self.content = content
+
+    def __str__(self):
+        return f"[{self.sender.username}]: {self.content}"
+
+
+class User:
+    def __init__(self, username):
+        self.username = username
+        self.chatroom = None
+
+    def join_room(self, chatroom):
+        if self.chatroom is None:
+            chatroom.add_user(self)
+        else:
+            print(f"{self.username} is already in {self.chatroom.room_name}.")
+
+    def leave_room(self):
+        if self.chatroom is not None:
+            self.chatroom.remove_user(self)
+        else:
+            print(f"{self.username} is not in any chatroom.")
+
+    def send_message(self, content):
+        if self.chatroom is not None:
+            msg = Message(self, content)
+            self.chatroom.broadcast(msg)
+        else:
+            print(f"Cannot send message. {self.username} hasn't joined a room yet.")
+
+
+class ChatRoom:
+    def __init__(self, room_name):
+        self.room_name = room_name
+        self.users = []
+        self.messages = []
+
+    def add_user(self, user):
+        if user not in self.users:
+            self.users.append(user)
+            user.chatroom = self
+            print(f"--> {user.username} joined '{self.room_name}'.")
+
+    def remove_user(self, user):
+        if user in self.users:
+            self.users.remove(user)
+            user.chatroom = None
+            print(f"<-- {user.username} left '{self.room_name}'.")
+
+    def broadcast(self, message):
+        self.messages.append(message)
+        print(message)
+
+    def show_chat_history(self):
+        print(f"\n--- Chat History ({self.room_name}) ---")
+        if not self.messages:
+            print("No messages yet.")
+        else:
+            for msg in self.messages:
+                print(msg)
+        print("----------------------------------\n")
+
+
+# --- Testing the Chat System ---
+if __name__ == "__main__":
+    # Create a chatroom
+    room = ChatRoom("Python Learners")
+
+    # Create users
+    u1 = User("Aarav")
+    u2 = User("Priya")
+    u3 = User("Rohan")
+
+    # Users join the room
+    u1.join_room(room)
+    u2.join_room(room)
+
+    # Sending messages
+    u1.send_message("Hello everyone! Ready for OOP?")
+    u2.send_message("Hi Aarav! Yes, working on Q10 right now.")
+
+    # Another user joins and sends a message
+    u3.join_room(room)
+    u3.send_message("Hey guys, what did I miss?")
+
+    # A user leaves the room
+    u2.leave_room()
+    u2.send_message("Am I still connected?")  # Should show warning
+
+    # View full chat history
+    room.show_chat_history()
+
+
+    ***********************************************************************************************
+
+    ## Mini Project: OOP Chat System in Python
+
+A console-based **Chat System** built using Object-Oriented Programming (OOP) principles in Python. It simulates real-time chatroom interactions including joining/leaving rooms, broadcasting messages, and viewing chat history.
+
+### Classes & Architecture
+- **`Message`:** Encapsulates message details (`sender` and `content`) and handles formatted output via `__str__`.
+- **`User`:** Represents a chat participant who can join a room, leave a room, and send messages.
+- **`ChatRoom`:** Manages active users, broadcasts incoming messages, and stores the full conversation history.
+
+### Features
+- Users joining and leaving a chatroom with validation checks.
+- Sending and broadcasting messages only when connected to a room.
+- Viewing the complete chat history of a room.
+
+### Example Output
+```text
+--> Aarav joined 'Python Learners'.
+--> Priya joined 'Python Learners'.
+[Aarav]: Hello everyone! Ready for OOP?
+[Priya]: Hi Aarav! Yes, working on Q10 right now.
+--> Rohan joined 'Python Learners'.
+[Rohan]: Hey guys, what did I miss?
+<-- Priya left 'Python Learners'.
+Cannot send message. Priya hasn't joined a room yet.
+
+--- Chat History (Python Learners) ---
+[Aarav]: Hello everyone! Ready for OOP?
+[Priya]: Hi Aarav! Yes, working on Q10 right now.
+[Rohan]: Hey guys, what did I miss?
+----------------------------------
+```
+
+### How to Run
+```bash
+python oop_chat_system.py
+```
